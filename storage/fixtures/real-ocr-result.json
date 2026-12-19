@@ -1,0 +1,108 @@
+{
+  "engine": "PP-OCRv5 local CPU",
+  "fixture_image": "/data/storage/fixtures/real-ocr-vi-han.png",
+  "fixture_pdf": "/data/storage/fixtures/real-ocr-vi-han-image-only.pdf",
+  "line_count": 4,
+  "lines": [
+    {
+      "text": "YHOC CÖ TRUYEN",
+      "confidence": 0.8727158904075623,
+      "polygon": [
+        [
+          93.0,
+          99.0
+        ],
+        [
+          730.0,
+          96.0
+        ],
+        [
+          730.0,
+          203.0
+        ],
+        [
+          94.0,
+          206.0
+        ]
+      ],
+      "language": "vi",
+      "model_name": "PP-OCRv5_mobile_det+PP-OCRv5_mobile_rec:vi",
+      "model_version": "3.8.0"
+    },
+    {
+      "text": "Khòng dùng quá 2.5 g mǒi ngày.",
+      "confidence": 0.9615128636360168,
+      "polygon": [
+        [
+          99.0,
+          278.0
+        ],
+        [
+          973.0,
+          283.0
+        ],
+        [
+          973.0,
+          376.0
+        ],
+        [
+          98.0,
+          371.0
+        ]
+      ],
+      "language": "vi",
+      "model_name": "PP-OCRv5_mobile_det+PP-OCRv5_mobile_rec:vi",
+      "model_version": "3.8.0"
+    },
+    {
+      "text": "黃帝內經 傷寒論",
+      "confidence": 0.9624408483505249,
+      "polygon": [
+        [
+          100.0,
+          443.0
+        ],
+        [
+          550.0,
+          443.0
+        ],
+        [
+          550.0,
+          526.0
+        ],
+        [
+          100.0,
+          526.0
+        ]
+      ],
+      "language": "zh",
+      "model_name": "PP-OCRv5_mobile_det+PP-OCRv5_mobile_rec:ch",
+      "model_version": "3.8.0"
+    },
+    {
+      "text": "Bài thuōc sō 12— uōng 2 làn.",
+      "confidence": 0.8582996726036072,
+      "polygon": [
+        [
+          97.0,
+          601.0
+        ],
+        [
+          903.0,
+          598.0
+        ],
+        [
+          903.0,
+          688.0
+        ],
+        [
+          98.0,
+          691.0
+        ]
+      ],
+      "language": "vi",
+      "model_name": "PP-OCRv5_mobile_det+PP-OCRv5_mobile_rec:vi",
+      "model_version": "3.8.0"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# ERD
+
+```mermaid
+erDiagram
+  BOOKS ||--o{ BOOK_EDITIONS : has
+  BOOK_EDITIONS ||--o{ BOOK_FILES : has
+  BOOK_FILES ||--o{ DOCUMENT_PAGES : contains
+  DOCUMENT_PAGES ||--o{ OCR_LINES : generations
+  DOCUMENT_PAGES ||--o{ OCR_PROCESSING_ATTEMPTS : records
+  OCR_PROCESSING_ATTEMPTS ||--o{ OCR_CANDIDATES : returns
+  OCR_LINES ||--o{ OCR_REVISIONS : history
+  OCR_LINES ||--o{ OCR_CRITICAL_FIELDS : gates
+  BOOKS ||--o{ CHUNKS : owns
+  CHUNKS ||--o{ CHUNK_SOURCES : provenance
+  OCR_LINES ||--o{ CHUNK_SOURCES : source
+  CHUNKS ||--o{ VECTOR_INDEX_RECORDS : indexed_as
+  EMBEDDING_VERSIONS ||--o{ VECTOR_INDEX_RECORDS : version
+  GROUND_TRUTH_DATASETS ||--o{ GROUND_TRUTH_SAMPLES : locks
+  GROUND_TRUTH_DATASETS ||--o{ BENCHMARK_RUNS : evaluates
+  BENCHMARK_RUNS ||--o{ BENCHMARK_METRICS : produces
+```
+

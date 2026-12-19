@@ -1,0 +1,1046 @@
+{
+  "passed": true,
+  "health": {
+    "status": "ok"
+  },
+  "book": {
+    "id": "c400828d-84c6-48cc-8bf6-dab6a94c2ae5",
+    "title": "E2E OCR Việt Hán 20261218-095053",
+    "han_title": "黃帝內經測試",
+    "alternate_titles": [],
+    "author": "Kiểm thử tự động",
+    "translator": null,
+    "description": "PDF ảnh dùng để xác minh PP-OCRv5 local CPU",
+    "book_type": "CLASSICAL_MEDICINE",
+    "language": "vi-zh",
+    "status": "UPLOADED",
+    "created_at": "2026-12-18T09:50:53.305296Z",
+    "updated_at": "2026-12-18T09:50:53.305300Z"
+  },
+  "upload": {
+    "file_id": "a196b5f6-11c3-42f5-9244-d43bbe852ab3",
+    "sha256": "ba712e4f59640d00bd509fa66afeb3cf3db563f57a3b4f70058c9f2bef5d330c",
+    "size_bytes": 71614,
+    "mime_type": "application/pdf",
+    "duplicate": false
+  },
+  "process_job_id": "527ff968-fefa-4122-a11a-8ee7faabf383",
+  "timeline": [
+    {
+      "at": "2026-12-18T09:50:53.600851+00:00",
+      "jobs": [
+        {
+          "type": "PROCESS",
+          "status": "PROCESSING",
+          "progress": 0.0,
+          "current_item": 0,
+          "total_items": 0
+        }
+      ]
+    },
+    {
+      "at": "2026-12-18T09:50:55.618607+00:00",
+      "jobs": [
+        {
+          "type": "OCR",
+          "status": "PROCESSING",
+          "progress": 0.0,
+          "current_item": 0,
+          "total_items": 1
+        },
+        {
+          "type": "PROCESS",
+          "status": "COMPLETED",
+          "progress": 1.0,
+          "current_item": 1,
+          "total_items": 1
+        }
+      ]
+    },
+    {
+      "at": "2026-12-18T09:51:03.677155+00:00",
+      "jobs": [
+        {
+          "type": "EMBED",
+          "status": "QUEUED",
+          "progress": 0.0,
+          "current_item": 0,
+          "total_items": 0
+        },
+        {
+          "type": "CHUNK",
+          "status": "COMPLETED",
+          "progress": 1.0,
+          "current_item": 1,
+          "total_items": 1
+        },
+        {
+          "type": "OCR",
+          "status": "COMPLETED",
+          "progress": 1.0,
+          "current_item": 1,
+          "total_items": 1
+        },
+        {
+          "type": "PROCESS",
+          "status": "COMPLETED",
+          "progress": 1.0,
+          "current_item": 1,
+          "total_items": 1
+        }
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "id": "2b878672-9702-40f7-ab13-641700c6d639",
+      "book_id": "c400828d-84c6-48cc-8bf6-dab6a94c2ae5",
+      "job_type": "EMBED",
+      "status": "QUEUED",
+      "progress": 0.0,
+      "parameters": {
+        "failed_only": false,
+        "auto_pipeline": true,
+        "pipeline_parent_job_id": "54e4aa94-be6a-482b-8ba5-a9b1fb1535a7"
+      },
+      "safe_error": null,
+      "attempt": 0,
+      "started_at": null,
+      "finished_at": null,
+      "created_at": "2026-12-18T09:51:03.390911Z",
+      "current_item": 0,
+      "total_items": 0,
+      "checkpoint": {}
+    },
+    {
+      "id": "54e4aa94-be6a-482b-8ba5-a9b1fb1535a7",
+      "book_id": "c400828d-84c6-48cc-8bf6-dab6a94c2ae5",
+      "job_type": "CHUNK",
+      "status": "COMPLETED",
+      "progress": 1.0,
+      "parameters": {
+        "failed_only": false,
+        "auto_pipeline": true,
+        "pipeline_parent_job_id": "db878a6d-2101-41c3-854f-4474c05eb964"
+      },
+      "safe_error": null,
+      "attempt": 1,
+      "started_at": "2026-12-18T09:51:03.362648Z",
+      "finished_at": "2026-12-18T09:51:03.385381Z",
+      "created_at": "2026-12-18T09:51:03.352001Z",
+      "current_item": 1,
+      "total_items": 1,
+      "checkpoint": {}
+    },
+    {
+      "id": "db878a6d-2101-41c3-854f-4474c05eb964",
+      "book_id": "c400828d-84c6-48cc-8bf6-dab6a94c2ae5",
+      "job_type": "OCR",
+      "status": "COMPLETED",
+      "progress": 1.0,
+      "parameters": {
+        "failed_only": false,
+        "auto_pipeline": true,
+        "pipeline_parent_job_id": "527ff968-fefa-4122-a11a-8ee7faabf383"
+      },
+      "safe_error": null,
+      "attempt": 1,
+      "started_at": "2026-12-18T09:50:53.855534Z",
+      "finished_at": "2026-12-18T09:51:03.346876Z",
+      "created_at": "2026-12-18T09:50:53.845407Z",
+      "current_item": 1,
+      "total_items": 1,
+      "checkpoint": {
+        "completed_page_ids": [
+          "925e23ab-f448-4bef-aac6-4ba4126f625d"
+        ]
+      }
+    },
+    {
+      "id": "527ff968-fefa-4122-a11a-8ee7faabf383",
+      "book_id": "c400828d-84c6-48cc-8bf6-dab6a94c2ae5",
+      "job_type": "PROCESS",
+      "status": "COMPLETED",
+      "progress": 1.0,
+      "parameters": {
+        "failed_only": false,
+        "auto_pipeline": true
+      },
+      "safe_error": null,
+      "attempt": 1,
+      "started_at": "2026-12-18T09:50:53.590756Z",
+      "finished_at": "2026-12-18T09:50:53.840224Z",
+      "created_at": "2026-12-18T09:50:53.440547Z",
+      "current_item": 1,
+      "total_items": 1,
+      "checkpoint": {
+        "completed_pages": [
+          "a196b5f6-11c3-42f5-9244-d43bbe852ab3:1"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "book_id": "c400828d-84c6-48cc-8bf6-dab6a94c2ae5",
+    "total_pages": 1,
+    "ocr_completed_pages": 1,
+    "pending_review_pages": 1,
+    "issue_count": 1
+  },
+  "page": {
+    "id": "925e23ab-f448-4bef-aac6-4ba4126f625d",
+    "file_id": "a196b5f6-11c3-42f5-9244-d43bbe852ab3",
+    "page_number": 1,
+    "image_path": "pages/a196b5f6-11c3-42f5-9244-d43bbe852ab3/000001.webp",
+    "original_width": 2250,
+    "original_height": 1375,
+    "dpi": 300,
+    "status": "REVIEW_REQUIRED",
+    "review_status": "NEEDS_REVIEW",
+    "version": 1,
+    "issue_count": 1,
+    "text_quality_score": 0.0
+  },
+  "ocr_lines": [
+    {
+      "id": "0623bdac-254c-48e4-a143-b499ce59ebd3",
+      "page_id": "925e23ab-f448-4bef-aac6-4ba4126f625d",
+      "block_id": "6ab9a158-2a23-4a81-a9ec-baa375975ffc",
+      "line_index": 0,
+      "raw_text": "YHOC CO TRUYEN",
+      "normalized_text": "YHOC CO TRUYEN",
+      "corrected_text": null,
+      "confidence": 0.927951455116272,
+      "polygon": [
+        [
+          119.0,
+          127.0
+        ],
+        [
+          906.0,
+          119.0
+        ],
+        [
+          907.0,
+          247.0
+        ],
+        [
+          120.0,
+          256.0
+        ]
+      ],
+      "language": "vi",
+      "ocr_model": "PP-OCRv5_mobile_det+PP-OCRv5_mobile_rec:vi",
+      "ocr_model_version": "3.8.0",
+      "review_status": "NEEDS_REVIEW",
+      "reading_order": 0,
+      "version": 1
+    },
+    {
+      "id": "46752924-84a1-46f8-94b4-c769b473c27f",
+      "page_id": "925e23ab-f448-4bef-aac6-4ba4126f625d",
+      "block_id": "e8dc2d75-c26e-4937-bf94-e241393e216b",
+      "line_index": 1,
+      "raw_text": "HỌC",
+      "normalized_text": "HỌC",
+      "corrected_text": null,
+      "confidence": 0.96,
+      "polygon": [
+        [
+          214.0,
+          162.0
+        ],
+        [
+          392.0,
+          162.0
+        ],
+        [
+          392.0,
+          252.0
+        ],
+        [
+          214.0,
+          252.0
+        ]
+      ],
+      "language": "vi",
+      "ocr_model": "Tesseract:vie+chi_sim",
+      "ocr_model_version": "5.3.0;pytesseract=0.3.13",
+      "review_status": "NEEDS_REVIEW",
+      "reading_order": 1,
+      "version": 1
+    },
+    {
+      "id": "6121ab16-3e13-470b-913b-63c3e835abb8",
+      "page_id": "925e23ab-f448-4bef-aac6-4ba4126f625d",
+      "block_id": "3b25e41a-6fd8-4277-92b6-5ba93f7099c8",
+      "line_index": 2,
+      "raw_text": "Khòng dùng quá 2.5 g mǒi ngày.",
+      "normalized_text": "Khòng dùng quá 2.5 g mǒi ngày.",
+      "corrected_text": null,
+      "confidence": 0.9527254104614258,
+      "polygon": [
+        [
+          123.0,
+          348.0
+        ],
+        [
+          1222.0,
+          354.0
+        ],
+        [
+          1221.0,
+          474.0
+        ],
+        [
+          122.0,
+          467.0
+        ]
+      ],
+      "language": "vi",
+      "ocr_model": "PP-OCRv5_mobile_det+PP-OCRv5_mobile_rec:vi",
+      "ocr_model_version": "3.8.0",
+      "review_status": "NEEDS_REVIEW",
+      "reading_order": 2,
+      "version": 1
+    },
+    {
+      "id": "cb3ef2db-6513-449f-ac2c-f126fd707dd0",
+      "page_id": "925e23ab-f448-4bef-aac6-4ba4126f625d",
+      "block_id": "a3e61d8a-9981-4a1b-9562-2eb7b93904a0",
+      "line_index": 3,
+      "raw_text": "黃帝內經 傷寒論",
+      "normalized_text": "黃帝內經 傷寒論",
+      "corrected_text": null,
+      "confidence": 0.9685344696044922,
+      "polygon": [
+        [
+          127.0,
+          556.0
+        ],
+        [
+          688.0,
+          556.0
+        ],
+        [
+          688.0,
+          660.0
+        ],
+        [
+          127.0,
+          660.0
+        ]
+      ],
+      "language": "zh",
+      "ocr_model": "PP-OCRv5_mobile_det+PP-OCRv5_mobile_rec:ch",
+      "ocr_model_version": "3.8.0",
+      "review_status": "NEEDS_REVIEW",
+      "reading_order": 3,
+      "version": 1
+    },
+    {
+      "id": "050d015e-26b2-49ae-9a28-120aed7e12cc",
+      "page_id": "925e23ab-f448-4bef-aac6-4ba4126f625d",
+      "block_id": "05eced62-d9c3-44c8-b9d9-872d59437bab",
+      "line_index": 4,
+      "raw_text": "Bài thuǒc sō 12 — uǒng 2 lǎn.",
+      "normalized_text": "Bài thuǒc sō 12 — uǒng 2 lǎn.",
+      "corrected_text": null,
+      "confidence": 0.8620133399963379,
+      "polygon": [
+        [
+          128.0,
+          755.0
+        ],
+        [
+          1128.0,
+          757.0
+        ],
+        [
+          1128.0,
+          862.0
+        ],
+        [
+          128.0,
+          860.0
+        ]
+      ],
+      "language": "vi",
+      "ocr_model": "PP-OCRv5_mobile_det+PP-OCRv5_mobile_rec:vi",
+      "ocr_model_version": "3.8.0",
+      "review_status": "NEEDS_REVIEW",
+      "reading_order": 4,
+      "version": 1
+    },
+    {
+      "id": "c597c4da-deba-4736-9fd3-b4fddd87bf3c",
+      "page_id": "925e23ab-f448-4bef-aac6-4ba4126f625d",
+      "block_id": "ad2821ea-fc49-41e3-b5d4-7db1f6bb7e7a",
+      "line_index": 5,
+      "raw_text": "2",
+      "normalized_text": "2",
+      "corrected_text": null,
+      "confidence": 0.96,
+      "polygon": [
+        [
+          922.0,
+          764.0
+        ],
+        [
+          954.0,
+          764.0
+        ],
+        [
+          954.0,
+          857.0
+        ],
+        [
+          922.0,
+          857.0
+        ]
+      ],
+      "language": "vi",
+      "ocr_model": "Tesseract:vie+chi_sim",
+      "ocr_model_version": "5.3.0;pytesseract=0.3.13",
+      "review_status": "NEEDS_REVIEW",
+      "reading_order": 5,
+      "version": 1
+    },
+    {
+      "id": "9f5170c2-4f4b-4f39-8c02-65f7eea4c626",
+      "page_id": "925e23ab-f448-4bef-aac6-4ba4126f625d",
+      "block_id": "d93fe6e2-1d34-4835-bac3-1269a90e3b24",
+      "line_index": 6,
+      "raw_text": "số",
+      "normalized_text": "số",
+      "corrected_text": null,
+      "confidence": 0.96,
+      "polygon": [
+        [
+          478.0,
+          770.0
+        ],
+        [
+          549.0,
+          770.0
+        ],
+        [
+          549.0,
+          837.0
+        ],
+        [
+          478.0,
+          837.0
+        ]
+      ],
+      "language": "vi",
+      "ocr_model": "Tesseract:vie+chi_sim",
+      "ocr_model_version": "5.3.0;pytesseract=0.3.13",
+      "review_status": "NEEDS_REVIEW",
+      "reading_order": 6,
+      "version": 1
+    },
+    {
+      "id": "a0ef2005-4316-4f39-9d81-95de62f33359",
+      "page_id": "925e23ab-f448-4bef-aac6-4ba4126f625d",
+      "block_id": "77c87cdf-1669-47d3-8502-b6f0f57fc62b",
+      "line_index": 7,
+      "raw_text": "uống",
+      "normalized_text": "uống",
+      "corrected_text": null,
+      "confidence": 0.95,
+      "polygon": [
+        [
+          752.0,
+          770.0
+        ],
+        [
+          919.0,
+          770.0
+        ],
+        [
+          919.0,
+          853.0
+        ],
+        [
+          752.0,
+          853.0
+        ]
+      ],
+      "language": "vi",
+      "ocr_model": "Tesseract:vie+chi_sim",
+      "ocr_model_version": "5.3.0;pytesseract=0.3.13",
+      "review_status": "NEEDS_REVIEW",
+      "reading_order": 7,
+      "version": 1
+    },
+    {
+      "id": "607d462b-bb05-4536-9dcc-0c2db41b5232",
+      "page_id": "925e23ab-f448-4bef-aac6-4ba4126f625d",
+      "block_id": "786c051e-5fb7-4beb-8790-1ad75f624e00",
+      "line_index": 8,
+      "raw_text": "thuốc",
+      "normalized_text": "thuốc",
+      "corrected_text": null,
+      "confidence": 0.96,
+      "polygon": [
+        [
+          264.0,
+          771.0
+        ],
+        [
+          456.0,
+          771.0
+        ],
+        [
+          456.0,
+          837.0
+        ],
+        [
+          264.0,
+          837.0
+        ]
+      ],
+      "language": "vi",
+      "ocr_model": "Tesseract:vie+chi_sim",
+      "ocr_model_version": "5.3.0;pytesseract=0.3.13",
+      "review_status": "NEEDS_REVIEW",
+      "reading_order": 8,
+      "version": 1
+    },
+    {
+      "id": "8b04cbfd-d763-477c-96ec-b2e789c3982b",
+      "page_id": "925e23ab-f448-4bef-aac6-4ba4126f625d",
+      "block_id": "5ebeb381-798c-4800-a181-afc3aeb26135",
+      "line_index": 9,
+      "raw_text": "lần.",
+      "normalized_text": "lần.",
+      "corrected_text": null,
+      "confidence": 0.96,
+      "polygon": [
+        [
+          999.0,
+          771.0
+        ],
+        [
+          1113.0,
+          771.0
+        ],
+        [
+          1113.0,
+          837.0
+        ],
+        [
+          999.0,
+          837.0
+        ]
+      ],
+      "language": "vi",
+      "ocr_model": "Tesseract:vie+chi_sim",
+      "ocr_model_version": "5.3.0;pytesseract=0.3.13",
+      "review_status": "NEEDS_REVIEW",
+      "reading_order": 9,
+      "version": 1
+    },
+    {
+      "id": "1014a2b3-7dca-403f-91e1-f2da95770b01",
+      "page_id": "925e23ab-f448-4bef-aac6-4ba4126f625d",
+      "block_id": "cbb1efbc-ae30-40cd-bfc8-e10a0d668bed",
+      "line_index": 10,
+      "raw_text": "Bài",
+      "normalized_text": "Bài",
+      "corrected_text": null,
+      "confidence": 0.96,
+      "polygon": [
+        [
+          144.0,
+          772.0
+        ],
+        [
+          241.0,
+          772.0
+        ],
+        [
+          241.0,
+          837.0
+        ],
+        [
+          144.0,
+          837.0
+        ]
+      ],
+      "language": "vi",
+      "ocr_model": "Tesseract:vie+chi_sim",
+      "ocr_model_version": "5.3.0;pytesseract=0.3.13",
+      "review_status": "NEEDS_REVIEW",
+      "reading_order": 10,
+      "version": 1
+    }
+  ],
+  "qa": {
+    "coverage_issues": [],
+    "critical_fields": [
+      {
+        "id": "528a4351-659b-42fd-9705-6b946411c50a",
+        "line_id": "6121ab16-3e13-470b-913b-63c3e835abb8",
+        "field_type": "DOSAGE",
+        "raw_value": "2.5 g",
+        "verified": false
+      }
+    ],
+    "candidates": [
+      {
+        "id": "d3136880-73db-4568-9b8b-e0b0a8192dab",
+        "raw_text": "Bài thuōc sǒ 12— uōng 2 làn.",
+        "confidence": 0.841285228729248,
+        "polygon": [
+          [
+            122.0,
+            751.0
+          ],
+          [
+            1133.0,
+            747.0
+          ],
+          [
+            1133.0,
+            866.0
+          ],
+          [
+            123.0,
+            869.0
+          ]
+        ],
+        "language": "vi",
+        "selected": false
+      },
+      {
+        "id": "42d912cb-3654-4d99-a0f1-93bbd69145e9",
+        "raw_text": "Khòng dùng quá 2.5 g mǒi ngày.",
+        "confidence": 0.9527254104614258,
+        "polygon": [
+          [
+            123.0,
+            348.0
+          ],
+          [
+            1222.0,
+            354.0
+          ],
+          [
+            1221.0,
+            474.0
+          ],
+          [
+            122.0,
+            467.0
+          ]
+        ],
+        "language": "vi",
+        "selected": true
+      },
+      {
+        "id": "47b1f699-9898-4024-8565-e27b8af8afc2",
+        "raw_text": "YHOC CO TRUYEN",
+        "confidence": 0.905847430229187,
+        "polygon": [
+          [
+            109.0,
+            123.0
+          ],
+          [
+            915.0,
+            110.0
+          ],
+          [
+            918.0,
+            258.0
+          ],
+          [
+            111.0,
+            270.0
+          ]
+        ],
+        "language": "vi",
+        "selected": true
+      },
+      {
+        "id": "4c533659-9d20-4d65-b115-64bf39fc1aaf",
+        "raw_text": "黃帝內經 傷寒論",
+        "confidence": 0.9685344696044922,
+        "polygon": [
+          [
+            127.0,
+            556.0
+          ],
+          [
+            688.0,
+            556.0
+          ],
+          [
+            688.0,
+            660.0
+          ],
+          [
+            127.0,
+            660.0
+          ]
+        ],
+        "language": "zh",
+        "selected": true
+      },
+      {
+        "id": "d7376444-e214-47ff-8924-8047879f92cd",
+        "raw_text": "YHOC CO TRUYEN",
+        "confidence": 0.927951455116272,
+        "polygon": [
+          [
+            119.0,
+            127.0
+          ],
+          [
+            906.0,
+            119.0
+          ],
+          [
+            907.0,
+            247.0
+          ],
+          [
+            120.0,
+            256.0
+          ]
+        ],
+        "language": "vi",
+        "selected": true
+      },
+      {
+        "id": "2c57a583-959a-41b3-94dd-ef90193c5274",
+        "raw_text": "Y",
+        "confidence": 0.93,
+        "polygon": [
+          [
+            138,
+            163
+          ],
+          [
+            185,
+            163
+          ],
+          [
+            185,
+            230
+          ],
+          [
+            138,
+            230
+          ]
+        ],
+        "language": "vi",
+        "selected": false
+      },
+      {
+        "id": "ac16801e-07d5-4d03-8747-00e1f383ec6a",
+        "raw_text": "CỔ",
+        "confidence": 0.93,
+        "polygon": [
+          [
+            420,
+            138
+          ],
+          [
+            532,
+            138
+          ],
+          [
+            532,
+            232
+          ],
+          [
+            420,
+            232
+          ]
+        ],
+        "language": "vi",
+        "selected": false
+      },
+      {
+        "id": "09d4bd35-7630-472c-8960-febf2e63d8f3",
+        "raw_text": "TRUYỀN",
+        "confidence": 0.91,
+        "polygon": [
+          [
+            558,
+            141
+          ],
+          [
+            889,
+            141
+          ],
+          [
+            889,
+            232
+          ],
+          [
+            558,
+            232
+          ]
+        ],
+        "language": "vi",
+        "selected": false
+      },
+      {
+        "id": "8fba0d6e-0896-475c-b575-60a149385c3b",
+        "raw_text": "HỌC",
+        "confidence": 0.96,
+        "polygon": [
+          [
+            214,
+            162
+          ],
+          [
+            392,
+            162
+          ],
+          [
+            392,
+            252
+          ],
+          [
+            214,
+            252
+          ]
+        ],
+        "language": "vi",
+        "selected": true
+      },
+      {
+        "id": "7dfc4e8a-cc97-43f1-aa38-7334e5dd5f38",
+        "raw_text": "Bài thuǒc sō 12 — uǒng 2 lǎn.",
+        "confidence": 0.8620133399963379,
+        "polygon": [
+          [
+            128.0,
+            755.0
+          ],
+          [
+            1128.0,
+            757.0
+          ],
+          [
+            1128.0,
+            862.0
+          ],
+          [
+            128.0,
+            860.0
+          ]
+        ],
+        "language": "vi",
+        "selected": true
+      },
+      {
+        "id": "bc875225-9856-49f8-92ec-4a3e4760c748",
+        "raw_text": "12",
+        "confidence": 0.92,
+        "polygon": [
+          [
+            575,
+            782
+          ],
+          [
+            646,
+            782
+          ],
+          [
+            646,
+            835
+          ],
+          [
+            575,
+            835
+          ]
+        ],
+        "language": "vi",
+        "selected": false
+      },
+      {
+        "id": "b66f3804-361d-496e-8842-a06767c1f77c",
+        "raw_text": "—",
+        "confidence": 0.92,
+        "polygon": [
+          [
+            668,
+            812
+          ],
+          [
+            727,
+            812
+          ],
+          [
+            727,
+            818
+          ],
+          [
+            668,
+            818
+          ]
+        ],
+        "language": "vi",
+        "selected": false
+      },
+      {
+        "id": "17d6c979-780e-42ab-9671-908ca506c791",
+        "raw_text": "thuốc",
+        "confidence": 0.96,
+        "polygon": [
+          [
+            264,
+            771
+          ],
+          [
+            456,
+            771
+          ],
+          [
+            456,
+            837
+          ],
+          [
+            264,
+            837
+          ]
+        ],
+        "language": "vi",
+        "selected": true
+      },
+      {
+        "id": "21652b5d-fb50-4d9f-b286-b9cd57e53c85",
+        "raw_text": "Bài",
+        "confidence": 0.96,
+        "polygon": [
+          [
+            144,
+            772
+          ],
+          [
+            241,
+            772
+          ],
+          [
+            241,
+            837
+          ],
+          [
+            144,
+            837
+          ]
+        ],
+        "language": "vi",
+        "selected": true
+      },
+      {
+        "id": "258401e7-6020-49d6-a548-31e79fd6a404",
+        "raw_text": "2",
+        "confidence": 0.96,
+        "polygon": [
+          [
+            922,
+            764
+          ],
+          [
+            954,
+            764
+          ],
+          [
+            954,
+            857
+          ],
+          [
+            922,
+            857
+          ]
+        ],
+        "language": "vi",
+        "selected": true
+      },
+      {
+        "id": "808845cc-3523-47f9-b660-8d091abbd293",
+        "raw_text": "số",
+        "confidence": 0.96,
+        "polygon": [
+          [
+            478,
+            770
+          ],
+          [
+            549,
+            770
+          ],
+          [
+            549,
+            837
+          ],
+          [
+            478,
+            837
+          ]
+        ],
+        "language": "vi",
+        "selected": true
+      },
+      {
+        "id": "b9ca2ecd-a077-414d-9c7e-5b69bc7e18fe",
+        "raw_text": "uống",
+        "confidence": 0.95,
+        "polygon": [
+          [
+            752,
+            770
+          ],
+          [
+            919,
+            770
+          ],
+          [
+            919,
+            853
+          ],
+          [
+            752,
+            853
+          ]
+        ],
+        "language": "vi",
+        "selected": true
+      },
+      {
+        "id": "cd2eba8d-f740-4a74-8d7d-33682b88bbca",
+        "raw_text": "lần.",
+        "confidence": 0.96,
+        "polygon": [
+          [
+            999,
+            771
+          ],
+          [
+            1113,
+            771
+          ],
+          [
+            1113,
+            837
+          ],
+          [
+            999,
+            837
+          ]
+        ],
+        "language": "vi",
+        "selected": true
+      }
+    ]
+  },
+  "export_txt_preview": "E2E OCR Việt Hán 20261218-095053\n================================\n\n--- Trang 1 ---\n\n[NEEDS_REVIEW] YHOC CO TRUYEN\n[NEEDS_REVIEW] HỌC\n[NEEDS_REVIEW] Khòng dùng quá 2.5 g mǒi ngày.\n[NEEDS_REVIEW] 黃帝內經 傷寒論\n[NEEDS_REVIEW] Bài thuǒc sō 12 — uǒng 2 lǎn.\n[NEEDS_REVIEW] 2\n[NEEDS_REVIEW] số\n[NEEDS_REVIEW] uống\n[NEEDS_REVIEW] thuốc\n[NEEDS_REVIEW] lần.\n[NEEDS_REVIEW] Bài\n",
+  "export_json_line_count": 11
+}

@@ -1,0 +1,128 @@
+name: oriental-medicine-kb
+
+x-backend: &backend
+  build:
+    context: ./backend
+    target: runtime
+  env_file: .env
+  volumes:
+    - ./storage:/data/storage
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: postgres:17.7-alpine
+    profiles: [core]
+    environment:
+      POSTGRES_DB: oriental
+      POSTGRES_USER: oriental
+      POSTGRES_PASSWORD: oriental
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U oriental -d oriental"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7.4.6-alpine
+    profiles: [core]
+    command: [redis-server, --appendonly, "yes", --maxmemory, 192mb, --maxmemory-policy, allkeys-lru]
+    ports: ["127.0.0.1:6379:6379"]
+    volumes: [redis_data:/data]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  qdrant:
+    image: qdrant/qdrant:v1.16.2
+    profiles: [core, embedding]
+    ports:
+      - "127.0.0.1:6333:6333"
+      - "127.0.0.1:6334:6334"
+    volumes: [qdrant_data:/qdrant/storage]
+    healthcheck:
+      test: [CMD-SHELL, "bash -c '</dev/tcp/127.0.0.1/6333'"]
+      interval: 10s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    <<: *backend
+    profiles: [core]
+    command: [uvicorn, app.main:app, --host, 0.0.0.0, --port, "8000"]
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  frontend:
+    build: ./frontend
+    profiles: [core]
+    ports: ["127.0.0.1:5173:80"]
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  worker-core:
+    <<: *backend
+    profiles: [core]
+    command: [celery, -A, app.workers.celery_app, worker, -Q, core, --concurrency=1, --loglevel=INFO]
+
+  worker-page-index:
+    <<: *backend
+    profiles: [core]
+    command: [python, -m, app.workers.page_indexer]
+
+  worker-ocr:
+    build:
+      context: ./backend
+      target: ocr
+    profiles: [ocr]
+    env_file: .env
+    volumes:
+      - ./storage:/data/storage
+      - model_cache:/home/app/.paddlex
+    command: [celery, -A, app.workers.celery_app, worker, -Q, ocr, --concurrency=1, --max-tasks-per-child=10, --loglevel=INFO]
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    mem_limit: 2500m
+
+  worker-embedding:
+    build:
+      context: ./backend
+      target: embedding
+    profiles: [embedding]
+    env_file: .env
+    volumes:
+      - ./storage:/data/storage
+      - model_cache:/home/app/.cache/huggingface
+    command: [celery, -A, app.workers.celery_app, worker, -Q, embedding, --concurrency=1, --max-tasks-per-child=5, --loglevel=INFO]
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+    mem_limit: 3200m
+
+volumes:
+  postgres_data:
+  redis_data:
+  qdrant_data:
+  model_cache:
+
